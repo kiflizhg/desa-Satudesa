@@ -1,0 +1,14 @@
+@extends('layouts.workspace')
+@section('title', 'Dashboard Admin Utama — SatuDesa')
+@section('heading', 'Pusat kendali Admin Utama')
+@section('workspace')
+<div class="space-y-6">
+    <section class="relative isolate overflow-hidden rounded-3xl bg-forest-900 p-6 text-white shadow-lg sm:p-8"><div class="absolute inset-y-0 right-0 -z-10 w-2/3 bg-gradient-to-l from-sun-400/20 to-transparent"></div><p class="text-xs font-extrabold uppercase tracking-[.18em] text-sun-400">Administrasi sistem desa</p><h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">{{ $user->name }}</h2><p class="mt-2 max-w-2xl text-sm leading-6 text-white/75">Kelola akun, kewenangan, dan seluruh konten website. Laporan yang Anda buat dikirim ke Sekdes untuk diperiksa.</p><div class="mt-5 flex flex-wrap gap-3"><a class="btn-primary bg-sun-400 text-forest-950 hover:bg-sun-300" href="{{ route('reports.create') }}">+ Buat laporan Admin</a><a class="btn-secondary border-white/20 bg-white/10 text-white hover:bg-white/20" href="{{ route('cms.index') }}">Kelola CMS</a></div></section>
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        @foreach([['Manajemen akun', $residentCount.' warga · '.$pendingResidents.' menunggu verifikasi', route('accounts.index', ['kategori' => 'warga']), 'users'], ['Laporan Admin', $reportCount.' laporan kepada Sekdes', route('reports.index'), 'message'], ['Halaman website', $cmsPageCount.' halaman diterbitkan', route('cms.index'), 'image']] as [$title, $detail, $url, $icon])
+            <a href="{{ $url }}" class="panel group transition hover:border-forest-500"><span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-forest-50 text-forest-700"><x-icon :name="$icon" class="h-6 w-6" /></span><h2 class="mt-4 text-lg font-bold">{{ $title }}</h2><p class="mt-1 text-sm text-slate-500">{{ $detail }}</p><span class="mt-4 inline-block text-sm font-bold text-forest-700">Kelola →</span></a>
+        @endforeach
+    </section>
+    <section class="panel"><div class="mb-3 flex flex-wrap items-center justify-between gap-3"><div><p class="section-kicker">Laporan Admin Utama</p><h2 class="mt-1 text-xl font-extrabold text-forest-900">Status laporan yang Anda kirim</h2></div><a class="text-sm font-bold text-forest-700" href="{{ route('reports.index') }}">Semua laporan →</a></div><div class="divide-y divide-slate-100">@forelse($recentReports as $report)<a href="{{ route('reports.show', $report) }}" class="flex flex-wrap items-center justify-between gap-3 py-4"><span><span class="block font-bold text-slate-800">{{ $report->title }}</span><span class="mt-1 block text-xs text-slate-500">{{ $report->reference_number }} · {{ $report->submitted_at?->format('d M Y') }}</span></span><span class="badge">{{ \App\Models\Report::STATUS_LABELS[$report->status] ?? $report->status }}</span></a>@empty<p class="py-6 text-sm text-slate-500">Anda belum mengirim laporan.</p>@endforelse</div></section>
+</div>
+@endsection

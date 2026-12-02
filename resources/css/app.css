@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-forest-50: #f2f8f4;
+    --color-forest-100: #dceee1;
+    --color-forest-500: #2f7d4a;
+    --color-forest-600: #22683b;
+    --color-forest-700: #18532e;
+    --color-forest-800: #123f25;
+    --color-forest-900: #0d301d;
+    --color-sun-400: #f5b940;
+    --color-sun-500: #e9a927;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { background: #f8faf8; color: #163022; }
+    ::selection { background: #dceee1; color: #123f25; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+    .nav-trigger { @apply rounded-xl px-4 py-3 text-sm font-bold text-slate-600 transition hover:bg-forest-50 hover:text-forest-800 focus-visible:outline-2 focus-visible:outline-forest-500; }
+    .panel { @apply rounded-2xl border border-slate-200 bg-white p-5 sm:p-6; }
+    .field { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-forest-500 focus:ring-2 focus:ring-forest-100; }
+    .btn-primary { @apply inline-flex items-center justify-center rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-forest-800; }
+    .btn-secondary { @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-forest-800 hover:bg-forest-50; }
+    .workspace-link { @apply inline-flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-forest-50 hover:text-forest-800 xl:w-full; }
+    .workspace-link[aria-current="page"] { @apply bg-forest-50 font-extrabold text-forest-800; }
+    .badge { @apply inline-flex h-fit rounded-full bg-forest-50 px-3 py-1 text-xs font-bold text-forest-700; }
+    .container-site { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+    .section-kicker { color: #2f7d4a; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .section-title { color: #123f25; font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.08; }
+    .glass-card { background: rgb(255 255 255 / .88); border: 1px solid rgb(255 255 255 / .85); box-shadow: 0 20px 50px rgb(18 63 37 / .08); backdrop-filter: blur(16px); }
+}
+
+.mobile-welcome {
+    background: linear-gradient(115deg, #123f25 0%, #18532e 56%, #22683b 100%);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+[data-depth-card] {
+    transform-style: preserve-3d;
+    transition: transform 240ms ease, box-shadow 240ms ease;
+    will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-depth-card]:hover {
+        box-shadow: 0 22px 48px rgb(18 63 37 / .14);
+    }
+}
+
+@media (hover: none) {
+    [data-depth-card]:active {
+        transform: perspective(900px) scale(.985) rotateX(1deg);
+    }
+}
+
+html.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 500ms ease, transform 500ms ease;
+}
+
+html.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.swipe-row {
+    scrollbar-width: thin;
+    scrollbar-color: #b8d7c1 transparent;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
